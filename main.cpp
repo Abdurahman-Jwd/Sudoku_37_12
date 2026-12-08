@@ -2,7 +2,7 @@
 using namespace std;
 const int R=9;
 const int C=9;
-int matrix[R][C] = {
+int board[R][C] = {
     {5, 3, 0, 0, 7, 0, 0, 0, 0},
     {6, 0, 0, 1, 9, 5, 0, 0, 0}, //This is just a sample for testing
     {0, 9, 8, 0, 0, 0, 0, 6, 0}, //Will use rand function later
@@ -27,12 +27,12 @@ void display() {
     cout<<"\nx------+-------+-------x"<<endl;
     for (int a=0;a<R;a++) {
         for (int b=0;b<C;b++) {
-            if (matrix[a][b]==0)
+            if (board[a][b]==0)
             {
                 cout<<". ";
             }
             else {
-                cout<<matrix[a][b]<<" ";
+                cout<<board[a][b]<<" ";
             }
             if ((b+1)%3==0) {
                 cout<<" |";
