@@ -19,8 +19,6 @@ int main() {
     // cout<<"Testing";
 
     display();
-
-
     return 0;
 }
 void display() {
