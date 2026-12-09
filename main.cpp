@@ -1,5 +1,6 @@
 #include<iostream>
 using namespace std;
+void playerMove();
 const int R=9;
 const int C=9;
 int board[R][C] = {
@@ -32,13 +33,19 @@ void display() {
             else {
                 cout<<board[a][b]<<" ";
             }
-            if ((b+1)%3==0) {
+            if ((b)%3==0) {
                 cout<<" |";
             }
         }
         cout<<endl;
-        if ((a+1)%3==0) {
+        if ((a)%3==0) {
             cout<<"x------+-------+-------x\n";
         }
+    }
+}
+void playerMove() {
+    for (int i=0;i<100000;i++) {
+        cout<<"I hate life";
+        cout<<"kachra";
     }
 }
