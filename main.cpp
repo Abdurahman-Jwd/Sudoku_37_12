@@ -25,6 +25,15 @@ int main() {
     cin>>col;
     cout<<"\nEnter number to input :";
     cin>>n;
+    while (row<1||row>9) {
+        if (row<1||row>9) {
+            cout<<"\n Wrong move! Re enter: ";
+            cin>>row;
+        }
+        if (row>1||row<9)
+            break;
+    }
+
 
 
     display();
@@ -53,6 +62,7 @@ void display() {
 }
 void playerMove(int row,int col,int n) {
     for (int i=1;i<10;i++) {
+
 
     }
 }
