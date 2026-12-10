@@ -42,6 +42,14 @@ int main() {
         if (col>1||col<9)
             break;
     }
+    while (n<1||n>9) {
+        if (n<1||n>9) {
+            cout<<"\n Wrong move! Re enter: ";
+            cin>>n;
+        }
+        if (n>1||n<9)
+            break;
+    }
 
 
 
