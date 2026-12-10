@@ -44,8 +44,6 @@ void display() {
     }
 }
 void playerMove() {
-    for (int i=0;i<100000;i++) {
-        cout<<"I hate life";
-        cout<<"kachra";
+    for (int i=1;i<10;i++) {
     }
 }
