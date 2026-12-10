@@ -1,6 +1,6 @@
 #include<iostream>
 using namespace std;
-void playerMove();
+bool playerMove();
 const int R=9;
 const int C=9;
 int board[R][C] = {
@@ -26,7 +26,6 @@ int main() {
         cin>>col;
         cout<<"\nEnter number to input :";
         cin>>n;
-
         while (row<1||row>9) {
             if (row<1||row>9) {
                 cout<<"\n Wrong move! Re enter: ";
@@ -79,9 +78,16 @@ void display() {
         }
     }
 }
-void playerMove(int row,int col,int n) {
+bool playerMove(int row,int col,int n) {
+    int r,c;
+    r=R%3;
+    c=C%3;
     for (int i=1;i<10;i++) {
+        if (board[i][C]==n||board[R][i]) {
+            return false;
 
-
+        }
     }
+
+
 }
