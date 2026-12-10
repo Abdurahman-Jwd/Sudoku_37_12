@@ -19,11 +19,11 @@ int main() {
     // cout<<"Github test";
     // cout<<"Testing";
     int n,row,col;
-    cout<<"\nEnter row 1-9";
+    cout<<"\nEnter row 1-9: ";
     cin>>row;
-    cout<<"\nEnter column 1-9";
+    cout<<"\nEnter column 1-9: ";
     cin>>col;
-    cout<<"Enter number to input:";
+    cout<<"\nEnter number to input :";
     cin>>n;
 
 
