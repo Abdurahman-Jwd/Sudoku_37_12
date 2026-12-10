@@ -66,12 +66,12 @@ void display() {
             else {
                 cout<<board[a][b]<<" ";
             }
-            if ((b)%3==0) {
+            if ((b+1)%3==0) {
                 cout<<"| ";
             }
         }
         cout<<endl;
-        if ((a)%3==0) {
+        if ((a+1)%3==0) {
             cout<<"x------+-------+-------x\n";
         }
     }
