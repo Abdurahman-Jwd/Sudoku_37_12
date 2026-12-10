@@ -25,6 +25,7 @@ int main() {
     cin>>col;
     cout<<"\nEnter number to input :";
     cin>>n;
+
     while (row<1||row>9) {
         if (row<1||row>9) {
             cout<<"\n Wrong move! Re enter: ";
