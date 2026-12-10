@@ -1,5 +1,6 @@
 #include<iostream>
 using namespace std;
+bool playerMove(int row,int col,int n);
 const int R=9;
 const int C=9;
 int board[R][C] = {
@@ -17,8 +18,41 @@ void display();
 int main() {
     // cout<<"Github test";
     // cout<<"Testing";
-
+    int n,row,col;
     display();
+    while (true) {
+        cout<<"\nEnter row 1-9: ";
+        cin>>row;
+        while (row<1||row>9) {
+            if (row<1||row>9) {
+                cout<<"\n Wrong move! Re enter row: ";
+                cin>>row;
+            }
+            if (row>1&&row<9)
+                break;
+        }
+        cout<<"\nEnter column 1-9: ";
+        cin>>col;
+        while (col<1||col>9) {
+            if (col<1||col>9) {
+                cout<<"\n Wrong move! Re enter column: ";
+                cin>>col;
+            }
+            if (col>1&&col<9)
+                break;
+        }
+        cout<<"\nEnter number to input :";
+        cin>>n;
+        while (n<1||n>9) {
+            if (n<1||n>9) {
+                cout<<"\n Wrong move! Re enter number: ";
+                cin>>n;
+            }
+            if (n>1&&n<9)
+                break;
+        }
+        playerMove(row,col,n);
+    }
     return 0;
 }
 void display() {
@@ -33,7 +67,7 @@ void display() {
                 cout<<board[a][b]<<" ";
             }
             if ((b+1)%3==0) {
-                cout<<" |";
+                cout<<"| ";
             }
         }
         cout<<endl;
@@ -42,4 +76,22 @@ void display() {
         }
     }
 }
- // Testing my GitHub connection
+bool playerMove(int row,int col,int n) {
+    int r,c;
+    r=R%3;
+    c=C%3;
+    for (int i=1;i<10;i++) {
+        if (board[i][C]==n||board[R][i]) {
+            return false;
+        }
+    }
+    for (int i=0;i<3;i++) {
+        for (int j=0;j<3;j++) {
+            if (board[i][j]==n) {
+                return false;
+            }
+        }
+    }
+
+
+}
