@@ -18,6 +18,14 @@ void display();
 int main() {
     // cout<<"Github test";
     // cout<<"Testing";
+    int n,row,col;
+    cout<<"\nEnter row 1-9";
+    cin>>row;
+    cout<<"\nEnter column 1-9";
+    cin>>col;
+    cout<<"Enter number to input:";
+    cin>>n;
+
 
     display();
     return 0;
@@ -43,7 +51,8 @@ void display() {
         }
     }
 }
-void playerMove() {
+void playerMove(int row,int col,int n) {
     for (int i=1;i<10;i++) {
+
     }
 }
