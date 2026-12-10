@@ -19,36 +19,38 @@ int main() {
     // cout<<"Github test";
     // cout<<"Testing";
     int n,row,col;
-    cout<<"\nEnter row 1-9: ";
-    cin>>row;
-    cout<<"\nEnter column 1-9: ";
-    cin>>col;
-    cout<<"\nEnter number to input :";
-    cin>>n;
+    while (true) {
+        cout<<"\nEnter row 1-9: ";
+        cin>>row;
+        cout<<"\nEnter column 1-9: ";
+        cin>>col;
+        cout<<"\nEnter number to input :";
+        cin>>n;
 
-    while (row<1||row>9) {
-        if (row<1||row>9) {
-            cout<<"\n Wrong move! Re enter: ";
-            cin>>row;
+        while (row<1||row>9) {
+            if (row<1||row>9) {
+                cout<<"\n Wrong move! Re enter: ";
+                cin>>row;
+            }
+            if (row>1||row<9)
+                break;
         }
-        if (row>1||row<9)
-            break;
-    }
-    while (col<1||col>9) {
-        if (col<1||col>9) {
-            cout<<"\n Wrong move! Re enter: ";
-            cin>>col;
+        while (col<1||col>9) {
+            if (col<1||col>9) {
+                cout<<"\n Wrong move! Re enter: ";
+                cin>>col;
+            }
+            if (col>1||col<9)
+                break;
         }
-        if (col>1||col<9)
-            break;
-    }
-    while (n<1||n>9) {
-        if (n<1||n>9) {
-            cout<<"\n Wrong move! Re enter: ";
-            cin>>n;
+        while (n<1||n>9) {
+            if (n<1||n>9) {
+                cout<<"\n Wrong move! Re enter: ";
+                cin>>n;
+            }
+            if (n>1||n<9)
+                break;
         }
-        if (n>1||n<9)
-            break;
     }
 
 
