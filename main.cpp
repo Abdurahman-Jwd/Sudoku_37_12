@@ -1,5 +1,6 @@
 #include<iostream>
 using namespace std;
+void displayMenu();
 bool playerMove(int row,int col,int n);
 const int R=9;
 const int C=9;
@@ -16,9 +17,24 @@ int board[R][C] = {
 };
 void display();
 int main() {
-    // cout<<"Github test";
-    // cout<<"Testing";
+    displayMenu();
+    int choice=0;
     int n,row,col;
+    cout<<"\nEnter your choice : ";
+    cin>>choice;
+    if (choice==1) {
+
+    }
+    if (choice==2) {
+
+    }
+    if (choice==3) {
+
+    }
+    if (choice==4) {
+        return 0;
+    }
+
     display();
     while (true) {
         cout<<"\nEnter row 1-9: ";
@@ -76,6 +92,15 @@ void display() {
         }
     }
 }
+
+void displayMenu() {
+    cout<<"--------------- MENU --------------- "<<endl;
+    cout<<"1. New Game"<<endl;
+    cout<<"2. Play Move"<<endl;
+    cout<<"3. Save Game"<<endl;
+    cout<<"4. Exit"<<endl;
+}
+
 bool playerMove(int row,int col,int n) {
     int r,c;
     r=R%3;
