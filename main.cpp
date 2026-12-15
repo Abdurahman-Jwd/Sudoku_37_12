@@ -160,7 +160,6 @@ void playerMove() {
     }
 }
 bool checkWin(int board[][9]) {
-     int count=0;
     for (int i=0;i<9;i++) {
         for (int j=0;j<9;j++) {
             if (board[i][j]==0) {
@@ -168,8 +167,15 @@ bool checkWin(int board[][9]) {
             }
             int n=board[i][j];
             board[i][j]=0;
+            if (!CheckMove(i,j,n)) {
+                board[i][j]=n;
+                return false;
+            }
+            board[i][j]=n;
         }
     }
+
+    return true;
 }
 void newGame() {
     int new_board[R][C] = {
