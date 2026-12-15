@@ -1,4 +1,5 @@
 #include<iostream>
+#include<fstream>
 using namespace std;
 void displayMenu();
 bool playerMove(int row,int col,int n);
@@ -133,5 +134,9 @@ bool playerMove(int row,int col,int n) {
     return true;
 }
 void saveGame() {
-    
+    ofstream fout("sudoku_save.txt");
+    if (!fout) {
+        cout<<"\nError couldnt open file";
+    }
+
 }
