@@ -15,6 +15,7 @@ int board[R][C] = {
     {0, 0, 0, 0, 8, 0, 0, 7, 9}
 };
 void display();
+bool Win();
 int main() {
     // cout<<"Github test";
     // cout<<"Testing";
@@ -52,6 +53,18 @@ int main() {
                 break;
         }
         playerMove(row,col,n);
+        if (board[R][C]!=0) {
+            cout<<"\nThis cell has already been filled";
+            continue;
+        }
+        if (playerMove(row,col,n)) {
+            board[row][col]==n;
+            cout<<"\nCorrect move ";
+        }
+        else {
+            cout<<"\nWrong move! Try another move";
+        }
+        
     }
     return 0;
 }
@@ -92,6 +105,8 @@ bool playerMove(int row,int col,int n) {
             }
         }
     }
-
-
+    return true;
+}
+bool Win() {
+    
 }
