@@ -138,5 +138,12 @@ void saveGame() {
     if (!fout) {
         cout<<"\nError couldnt open file";
     }
+    for (int i=0;i<R;i++) {
+        for (int j=0;j<C;j++) {
+            fout<<board[i][j]<<" ";
+        }
+        fout<<endl;
+    }
+    fout.close();
 
 }
