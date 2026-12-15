@@ -3,6 +3,7 @@
 using namespace std;
 void displayMenu();
 void playerMove();
+bool checkWin(int board[][9]);
 bool CheckMove(int row,int col,int n);
 const int R=9;
 const int C=9;
@@ -156,4 +157,8 @@ void playerMove() {
     else {
         cout<<"\nWrong move!";
     }
+}
+bool checkWin(int board[][9]) {
+    // int count=0;
+    for (int i=0;i<9;i++)
 }
