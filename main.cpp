@@ -76,7 +76,7 @@ void display() {
     }
 }
 void displayMenu() {
-    cout<<"--------------- MENU --------------- "<<endl;
+    cout<<"\n--------------- MENU --------------- "<<endl;
     cout<<"1. New Game"<<endl;
     cout<<"2. Play Move"<<endl;
     cout<<"3. Save Game"<<endl;
@@ -86,8 +86,8 @@ bool CheckMove(int row,int col,int n) {
     int r,c;
     r=row-row%3;
     c=col-col%3;
-    for (int i=0;i<9;i++) {
-        if (board[i][row]==n||board[col][i]) {
+    for(int i=0;i<9;i++) {
+        if (board[i][row]==n||board[i][col]==n) {
             return false;
         }
     }
