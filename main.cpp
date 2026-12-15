@@ -25,25 +25,36 @@ int main() {
     displayMenu();
     int choice=0;
     int n,row,col;
-    cout<<"\nEnter your choice : ";
-    cin>>choice;
-    if (choice==1) {
+    while (true) {
+        cout<<"\nEnter your choice : ";
+        cin>>choice;
+        switch (choice) {
+            case 1:{
+                newGame();
+                break;
+            }
+            case 2: {
+                playerMove();
+                break;
+            }
+            case 3: {
+                saveGame();
+                break;
 
+            }
+            case 4: {
+                cout<<"\nThanks for playing!";
+                break;
+                break;
+                return 0;
+            }
+            default: {
+                cout<<"Wrong option";
+                break;
+            }
+        }
     }
-    if (choice==2) {
-        playerMove();
-
-    }
-    if (choice==3) {
-        saveGame();
-
-    }
-    if (choice==4) {
-        cout<<"\nThanks for playing!";
-        return 0;
-    }
-
-    return 0;
+            return 0;
 }
 void display() {
     cout<<"\nx------+-------+-------x"<<endl;
@@ -66,7 +77,6 @@ void display() {
         }
     }
 }
-
 void displayMenu() {
     cout<<"--------------- MENU --------------- "<<endl;
     cout<<"1. New Game"<<endl;
@@ -74,30 +84,29 @@ void displayMenu() {
     cout<<"3. Save Game"<<endl;
     cout<<"4. Exit"<<endl;
 }
-
 bool CheckMove(int row,int col,int n) {
     int r,c;
-    r=R%3;
-    c=C%3;
-    for (int i=1;i<10;i++) {
+    r=row-row%3;
+    c=col-col%3;
+    for (int i=0;i<9;i++) {
         if (board[i][C]==n||board[R][i]) {
             return false;
         }
     }
     for (int i=0;i<3;i++) {
         for (int j=0;j<3;j++) {
-            if (board[i][j]==n) {
+            if (board[i+r][c+j]==n) {
                 return false;
             }
         }
     }
     return true;
 }
-
 void saveGame() {
     ofstream fout("sudoku_save.txt");
     if (!fout) {
         cout<<"\nError couldnt open file";
+        return;
     }
     for (int i=0;i<R;i++) {
         for (int j=0;j<C;j++) {
@@ -109,42 +118,41 @@ void saveGame() {
 
 }
 
-
 void playerMove() {
     int r,c,n;
     display();
-    while (true) {
-        cout<<"\nEnter row 1-9: ";
-        cin>>r;
-        while (r<1||r>9) {
-            if (r<1||r>9) {
-                cout<<"\n Wrong move! Re enter row: ";
-                cin>>r;
-            }
-            if (r>1&&r<9)
-                break;
+    // while (true) {
+    cout<<"\nEnter row 1-9: ";
+    cin>>r;
+    while (r<1||r>9) {
+        if (r<1||r>9) {
+            cout<<"\n Wrong move! Re enter row: ";
+            cin>>r;
         }
-        cout<<"\nEnter column 1-9: ";
-        cin>>c;
-        while (c<1||c>9) {
-            if (c<1||c>9) {
-                cout<<"\n Wrong move! Re enter column: ";
-                cin>>c;
-            }
-            if (c>1&&c<9)
-                break;
-        }
-        cout<<"\nEnter number to input :";
-        cin>>n;
-        while (n<1||n>9) {
-            if (n<1||n>9) {
-                cout<<"\n Wrong move! Re enter number: ";
-                cin>>n;
-            }
-            if (n>1&&n<9)
-                break;
-        }
+        if (r>1&&r<9)
+            break;
     }
+    cout<<"\nEnter column 1-9: ";
+    cin>>c;
+    while (c<1||c>9) {
+        if (c<1||c>9) {
+            cout<<"\n Wrong move! Re enter column: ";
+            cin>>c;
+        }
+        if (c>1&&c<9)
+            break;
+    }
+    cout<<"\nEnter number to input :";
+    cin>>n;
+    while (n<1||n>9) {
+        if (n<1||n>9) {
+            cout<<"\n Wrong move! Re enter number: ";
+            cin>>n;
+        }
+        if (n>1&&n<9)
+            break;
+    }
+// }
     r--;
     c--;
     if (board[r][c]!=0) {
@@ -154,6 +162,10 @@ void playerMove() {
     if (CheckMove(r,c,n)) {
         board[r][c]=n;
         cout<<"\nCorrect move";
+        if (checkWin(board)) {
+            display();
+            cout<<"\nCongratulations, U win;";
+        }
     }
     else {
         cout<<"\nWrong move!";
