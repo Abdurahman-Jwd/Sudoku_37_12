@@ -22,10 +22,10 @@ void newGame();
 void display();
 void saveGame();
 int main() {
-    displayMenu();
     int choice=0;
     int n,row,col;
     while (true) {
+        displayMenu();
         cout<<"\nEnter your choice : ";
         cin>>choice;
         switch (choice) {
@@ -44,8 +44,6 @@ int main() {
             }
             case 4: {
                 cout<<"\nThanks for playing!";
-                break;
-                break;
                 return 0;
             }
             default: {
@@ -89,7 +87,7 @@ bool CheckMove(int row,int col,int n) {
     r=row-row%3;
     c=col-col%3;
     for (int i=0;i<9;i++) {
-        if (board[i][C]==n||board[R][i]) {
+        if (board[i][row]==n||board[col][i]) {
             return false;
         }
     }
