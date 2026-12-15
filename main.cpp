@@ -2,7 +2,8 @@
 #include<fstream>
 using namespace std;
 void displayMenu();
-bool playerMove(int row,int col,int n);
+void playerMove();
+bool CheckMove(int row,int col,int n);
 const int R=9;
 const int C=9;
 int board[R][C] = {
@@ -28,12 +29,15 @@ int main() {
 
     }
     if (choice==2) {
+        playerMove();
 
     }
     if (choice==3) {
+        saveGame();
 
     }
     if (choice==4) {
+        cout<<"\nThanks for playing!";
         return 0;
     }
 
@@ -69,13 +73,13 @@ int main() {
             if (n>1&&n<9)
                 break;
         }
-        playerMove(row,col,n);
+        CheckMove(row,col,n);
         if (board[R][C]!=0) {
             cout<<"\nThis cell has already been filled";
             continue;
         }
-        if (playerMove(row,col,n)) {
-            board[row][col]==n;
+        if (CheckMove(row,col,n)) {
+            board[row][col]=n;
             cout<<"\nCorrect move ";
         }
         else {
@@ -115,7 +119,7 @@ void displayMenu() {
     cout<<"4. Exit"<<endl;
 }
 
-bool playerMove(int row,int col,int n) {
+bool CheckMove(int row,int col,int n) {
     int r,c;
     r=R%3;
     c=C%3;
@@ -145,5 +149,8 @@ void saveGame() {
         fout<<endl;
     }
     fout.close();
+
+}
+void playerMove() {
 
 }
