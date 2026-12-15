@@ -40,53 +40,7 @@ int main() {
         cout<<"\nThanks for playing!";
         return 0;
     }
-
-    display();
-    while (true) {
-        cout<<"\nEnter row 1-9: ";
-        cin>>row;
-        while (row<1||row>9) {
-            if (row<1||row>9) {
-                cout<<"\n Wrong move! Re enter row: ";
-                cin>>row;
-            }
-            if (row>1&&row<9)
-                break;
-        }
-        cout<<"\nEnter column 1-9: ";
-        cin>>col;
-        while (col<1||col>9) {
-            if (col<1||col>9) {
-                cout<<"\n Wrong move! Re enter column: ";
-                cin>>col;
-            }
-            if (col>1&&col<9)
-                break;
-        }
-        cout<<"\nEnter number to input :";
-        cin>>n;
-        while (n<1||n>9) {
-            if (n<1||n>9) {
-                cout<<"\n Wrong move! Re enter number: ";
-                cin>>n;
-            }
-            if (n>1&&n<9)
-                break;
-        }
-        CheckMove(row,col,n);
-        if (board[R][C]!=0) {
-            cout<<"\nThis cell has already been filled";
-            continue;
-        }
-        if (CheckMove(row,col,n)) {
-            board[row][col]=n;
-            cout<<"\nCorrect move ";
-        }
-        else {
-            cout<<"\nWrong move! Try another move";
-        }
-        
-    }
+    
     return 0;
 }
 void display() {
@@ -152,5 +106,99 @@ void saveGame() {
 
 }
 void playerMove() {
-
+    int r,c,n;
+    display();
+    while (true) {
+        cout<<"\nEnter row 1-9: ";
+        cin>>r;
+        while (r<1||r>9) {
+            if (r<1||r>9) {
+                cout<<"\n Wrong move! Re enter row: ";
+                cin>>r;
+            }
+            if (r>1&&r<9)
+                break;
+        }
+        cout<<"\nEnter column 1-9: ";
+        cin>>c;
+        while (c<1||c>9) {
+            if (c<1||c>9) {
+                cout<<"\n Wrong move! Re enter column: ";
+                cin>>c;
+            }
+            if (c>1&&c<9)
+                break;
+        }
+        cout<<"\nEnter number to input :";
+        cin>>n;
+        while (n<1||n>9) {
+            if (n<1||n>9) {
+                cout<<"\n Wrong move! Re enter number: ";
+                cin>>n;
+            }
+            if (n>1&&n<9)
+                break;
+        }
+    }
+    r--;
+    c--;
+    if (board[r][c]!=0) {
+        cout<<"\nCell already filled!";
+        return;
+    }
+    if (CheckMove(r,c,n)) {
+        board[r][c]=n;
+        cout<<"\nCorrect move!";
+    }
+    else {
+        cout<<"\nWrong move!";
+    }
 }
+/* cout << "\nEnter row (1-9), column (1-9)";
+    cout << " and number (1-9).";
+    cout << "\nEnter 0 for row to return to menu.\n";
+
+    cout << "\nRow: ";
+    cin >> row;
+
+    if (row==0)
+        return;
+
+    cout << "Column: ";
+    cin >> col;
+
+    cout << "Number: ";
+    cin >> num;
+
+    if (row<1 || row>9 || col<1 || col>9 ||
+        num<1 || num>9) {
+
+        cout << "\nInvalid input! Try again.\n";
+        return;
+    }
+
+    row--;
+    col--;
+
+    if (original[row][col]!=0) {
+
+        cout << "\nYou cannot change an original number!\n";
+        return;
+    }
+
+    if (grid[row][col]!=0) {
+
+        cout << "\nThis cell is already filled!\n";
+        return;
+    }
+
+    if (isSafe(row,col,num)) {
+
+        grid[row][col]=num;
+
+        cout << "\nCorrect move!\n";
+
+        if (checkWin()) {
+
+            display();
+ */
