@@ -18,6 +18,7 @@ int board[R][C] = {
     {0, 0, 0, 4, 1, 9, 0, 0, 5},
     {0, 0, 0, 0, 8, 0, 0, 7, 9}
 };
+void newGame();
 void display();
 void saveGame();
 int main() {
@@ -159,6 +160,22 @@ void playerMove() {
     }
 }
 bool checkWin(int board[][9]) {
-    // int count=0;
-    for (int i=0;i<9;i++)
+     int count=0;
+    for (int i=0;i<9;i++) {
+        for (int j=0;j<9;j++) {
+            if (board[i][j]>=1&&board[i][j]<=9) {
+                count++;
+            }
+        }
+        if (count==9*9)
+            return true;
+        else
+            return false;
+    }
+}
+void newGame() {
+    for (int i=0;i<9;i++) {
+        for (int j=0;j<9;j++) {
+        }
+    }
 }
