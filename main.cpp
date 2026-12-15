@@ -40,7 +40,7 @@ int main() {
         cout<<"\nThanks for playing!";
         return 0;
     }
-    
+
     return 0;
 }
 void display() {
@@ -91,6 +91,7 @@ bool CheckMove(int row,int col,int n) {
     }
     return true;
 }
+
 void saveGame() {
     ofstream fout("sudoku_save.txt");
     if (!fout) {
@@ -105,6 +106,8 @@ void saveGame() {
     fout.close();
 
 }
+
+
 void playerMove() {
     int r,c,n;
     display();
@@ -143,62 +146,14 @@ void playerMove() {
     r--;
     c--;
     if (board[r][c]!=0) {
-        cout<<"\nCell already filled!";
+        cout<<"\nCell has already been filled!";
         return;
     }
     if (CheckMove(r,c,n)) {
         board[r][c]=n;
-        cout<<"\nCorrect move!";
+        cout<<"\nCorrect move";
     }
     else {
         cout<<"\nWrong move!";
     }
 }
-/* cout << "\nEnter row (1-9), column (1-9)";
-    cout << " and number (1-9).";
-    cout << "\nEnter 0 for row to return to menu.\n";
-
-    cout << "\nRow: ";
-    cin >> row;
-
-    if (row==0)
-        return;
-
-    cout << "Column: ";
-    cin >> col;
-
-    cout << "Number: ";
-    cin >> num;
-
-    if (row<1 || row>9 || col<1 || col>9 ||
-        num<1 || num>9) {
-
-        cout << "\nInvalid input! Try again.\n";
-        return;
-    }
-
-    row--;
-    col--;
-
-    if (original[row][col]!=0) {
-
-        cout << "\nYou cannot change an original number!\n";
-        return;
-    }
-
-    if (grid[row][col]!=0) {
-
-        cout << "\nThis cell is already filled!\n";
-        return;
-    }
-
-    if (isSafe(row,col,num)) {
-
-        grid[row][col]=num;
-
-        cout << "\nCorrect move!\n";
-
-        if (checkWin()) {
-
-            display();
- */
