@@ -163,14 +163,12 @@ bool checkWin(int board[][9]) {
      int count=0;
     for (int i=0;i<9;i++) {
         for (int j=0;j<9;j++) {
-            if (board[i][j]>=1&&board[i][j]<=9) {
-                count++;
+            if (board[i][j]==0) {
+                return false;
             }
+            int n=board[i][j];
+            board[i][j]=0;
         }
-        if (count==9*9)
-            return true;
-        else
-            return false;
     }
 }
 void newGame() {
