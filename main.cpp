@@ -15,7 +15,7 @@ int board[R][C] = {
     {0, 0, 0, 0, 8, 0, 0, 7, 9}
 };
 void display();
-bool Win();
+void saveGame();
 int main() {
     // cout<<"Github test";
     // cout<<"Testing";
@@ -107,7 +107,6 @@ bool playerMove(int row,int col,int n) {
     }
     return true;
 }
-bool Win() {
-
-
+void saveGame() {
+    
 }
