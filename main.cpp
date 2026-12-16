@@ -21,6 +21,7 @@ int board[R][C] = {
 void newGame();
 void display();
 void saveGame();
+void loadGame();
 int main() {
     int choice=0;
     int n,row,col;
@@ -112,7 +113,8 @@ void saveGame() {
         }
         fout<<endl;
     }
-    fout.close();
+    fout.close() ;
+    cout<<"\nGame saved!";
 
 }
 
@@ -206,4 +208,22 @@ void newGame() {
     }
     cout<<"\nNew game start.";
     display();
+}
+void loadGame() {
+    ifstream fin("sudoku_save.txt");
+    if (!fin) {
+        cout<<"\nError couldnt open file";
+        return;
+    }
+
+    cout<<"Game loading...."<<endl<<endl;
+    for (int i=0;i<R;i++) {
+        for (int j=0;j<C;j++) {
+
+        }
+
+    }
+    fin.close() ;
+    
+
 }
