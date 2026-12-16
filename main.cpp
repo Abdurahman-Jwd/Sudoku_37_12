@@ -44,6 +44,10 @@ int main() {
 
             }
             case 4: {
+                loadGame();
+                break;
+            }
+            case 5: {
                 cout<<"\nThanks for playing!";
                 return 0;
             }
@@ -81,7 +85,8 @@ void displayMenu() {
     cout<<"1. New Game"<<endl;
     cout<<"2. Play Move"<<endl;
     cout<<"3. Save Game"<<endl;
-    cout<<"4. Exit"<<endl;
+    cout<<"4. Load Game"<<endl;
+    cout<<"5. Exit";
 }
 bool CheckMove(int row,int col,int n) {
     int r,c;
@@ -217,13 +222,12 @@ void loadGame() {
     }
 
     cout<<"Game loading...."<<endl<<endl;
-    for (int i=0;i<R;i++) {
-        for (int j=0;j<C;j++) {
-
+    for (int i = 0; i < R; i++) {
+        for (int j = 0; j < C; j++) {
+            fin >> board[i][j];
         }
-
     }
     fin.close() ;
-    
-
+    cout << "\nGame loaded successfully!"<<endl<<endl;
+     display();
 }
