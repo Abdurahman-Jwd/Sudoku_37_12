@@ -136,6 +136,9 @@ void playerMove() {
         cout<<"Goodbye!";
         exit(0);
     }
+    if (r==0) {
+        undo();
+    }
     while (r<1||r>9) {
         if (r<1||r>9) {
             cout<<"\n Wrong move! Re enter row: ";
@@ -150,6 +153,9 @@ void playerMove() {
         cout<<"Goodbye!";
         exit(0);
     }
+    if (r==0) {
+        undo();
+    }
     while (c<1||c>9) {
         if (c<1||c>9) {
             cout<<"\n Wrong move! Re enter column: ";
@@ -163,6 +169,9 @@ void playerMove() {
     if (r==-1) {
         cout<<"Goodbye!";
         exit(0);
+    }
+    if (r==0) {
+        undo();
     }
     while (n<1||n>9) {
         if (n<1||n>9) {
