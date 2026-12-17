@@ -96,7 +96,7 @@ bool CheckMove(int row,int col,int n) {
     r=row-row%3;
     c=col-col%3;
     for(int i=0;i<9;i++) {
-        if (board[i][row]==n||board[i][col]==n) {
+        if (board[row][i]==n||board[i][col]==n) {
             return false;
         }
     }
@@ -264,13 +264,14 @@ void loadGame() {
      display();
 }
 void undo() {
-    int lastRow=-1 ,lastCol=-1,lastMove=-1;
-    bool e=0;
-    if (!e) {
+    if (e==false) {
         cout<<"\nUndo not possible";
     }
     board[lastRow][lastCol]=0;
     cout<<"\nUndo has been successful";
+    lastRow=-1;
+    lastCol=-1;
+    lastValue=0;
     e=false;
     display();
 }
