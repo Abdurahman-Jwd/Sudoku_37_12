@@ -190,8 +190,10 @@ void playerMove() {
     }
     if (CheckMove(r,c,n)) {
         board[r][c]=n;
-        bool e=true;
-        int lastRow=-1,lastCol=-1,lastValue=0;
+        e=true;
+        lastRow=-1;
+        lastCol=-1;
+        lastValue=0;
         cout<<"\nCorrect move";
         if (checkWin(board)) {
             display();
