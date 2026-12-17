@@ -138,6 +138,7 @@ void playerMove() {
     }
     if (r==0) {
         undo();
+        return;
     }
     while (r<1||r>9) {
         if (r<1||r>9) {
@@ -149,12 +150,13 @@ void playerMove() {
     }
     cout<<"\nEnter column 1-9 (-1 to exit): ";
     cin>>c;
-    if (r==-1) {
+    if (c==-1) {
         cout<<"Goodbye!";
         exit(0);
     }
-    if (r==0) {
+    if (c==0) {
         undo();
+        return;
     }
     while (c<1||c>9) {
         if (c<1||c>9) {
@@ -166,12 +168,13 @@ void playerMove() {
     }
     cout<<"\nEnter number to input (-1 to exit):";
     cin>>n;
-    if (r==-1) {
+    if (n==-1) {
         cout<<"Goodbye!";
         exit(0);
     }
-    if (r==0) {
+    if (n==0) {
         undo();
+        return;
     }
     while (n<1||n>9) {
         if (n<1||n>9) {
@@ -191,9 +194,9 @@ void playerMove() {
     if (CheckMove(r,c,n)) {
         board[r][c]=n;
         e=true;
-        lastRow=-1;
-        lastCol=-1;
-        lastValue=0;
+        lastRow=r;
+        lastCol=c;
+        lastValue=n;
         cout<<"\nCorrect move";
         if (checkWin(board)) {
             display();
@@ -225,6 +228,10 @@ bool checkWin(int board[][9]) {
     return true;
 }
 void newGame() {
+    lastRow = -1;
+    lastCol = -1;
+    lastValue = 0;
+    e = false;
     int new_board[R][C] = {
         {5, 3, 0, 0, 7, 0, 0, 0, 0},
         {6, 0, 0, 1, 9, 5, 0, 0, 0}, //This is just a sample for testing
@@ -266,6 +273,7 @@ void loadGame() {
 void undo() {
     if (e==false) {
         cout<<"\nUndo not possible";
+        return;
     }
     board[lastRow][lastCol]=0;
     cout<<"\nUndo has been successful";
