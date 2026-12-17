@@ -3,6 +3,7 @@
 using namespace std;
 void displayMenu();
 void playerMove();
+void undo();
 bool checkWin(int board[][9]);
 bool CheckMove(int row,int col,int n);
 const int R=9;
@@ -244,4 +245,12 @@ void loadGame() {
     fin.close() ;
     cout << "\nGame loaded successfully!"<<endl<<endl;
      display();
+}
+void undo() {
+    int lastRow=-1 ,lastCol=-1,lastMove=-1;
+    bool e=0;
+    if (!e) {
+        cout<<"\nUndo not possible";
+    }
+
 }
