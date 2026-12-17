@@ -8,6 +8,8 @@ bool checkWin(int board[][9]);
 bool CheckMove(int row,int col,int n);
 const int R=9;
 const int C=9;
+int lastRow=-1,lastCol=-1,lastValue=0;
+bool e=false;
 int board[R][C] = {
     {5, 3, 0, 0, 7, 0, 0, 0, 0},
     {6, 0, 0, 1, 9, 5, 0, 0, 0}, //This is just a sample for testing
@@ -179,6 +181,8 @@ void playerMove() {
     }
     if (CheckMove(r,c,n)) {
         board[r][c]=n;
+        bool e=true;
+        int lastRow=-1,lastCol=-1,lastValue=0;
         cout<<"\nCorrect move";
         if (checkWin(board)) {
             display();
@@ -237,6 +241,8 @@ void loadGame() {
     }
 
     cout<<"Game loading...."<<endl<<endl;
+    bool e=false;
+    int lastRow=-1,lastCol=-1,lastValue=0;
     for (int i = 0; i < R; i++) {
         for (int j = 0; j < C; j++) {
             fin >> board[i][j];
