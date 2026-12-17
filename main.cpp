@@ -127,8 +127,12 @@ void playerMove() {
     int r,c,n;
     display();
     // while (true) {
-    cout<<"\nEnter row 1-9: ";
+    cout<<"\nEnter row 1-9 (-1 to exit): ";
     cin>>r;
+    if (r==-1) {
+        cout<<"Goodbye!";
+        exit(0);
+    }
     while (r<1||r>9) {
         if (r<1||r>9) {
             cout<<"\n Wrong move! Re enter row: ";
@@ -137,8 +141,12 @@ void playerMove() {
         if (r>1&&r<9)
             break;
     }
-    cout<<"\nEnter column 1-9: ";
+    cout<<"\nEnter column 1-9 (-1 to exit): ";
     cin>>c;
+    if (r==-1) {
+        cout<<"Goodbye!";
+        exit(0);
+    }
     while (c<1||c>9) {
         if (c<1||c>9) {
             cout<<"\n Wrong move! Re enter column: ";
@@ -147,8 +155,12 @@ void playerMove() {
         if (c>1&&c<9)
             break;
     }
-    cout<<"\nEnter number to input :";
+    cout<<"\nEnter number to input (-1 to exit):";
     cin>>n;
+    if (r==-1) {
+        cout<<"Goodbye!";
+        exit(0);
+    }
     while (n<1||n>9) {
         if (n<1||n>9) {
             cout<<"\n Wrong move! Re enter number: ";
@@ -175,6 +187,8 @@ void playerMove() {
     else {
         cout<<"\nWrong move!";
     }
+    cout<<endl;
+    display();
 }
 bool checkWin(int board[][9]) {
     for (int i=0;i<9;i++) {
