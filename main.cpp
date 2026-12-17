@@ -252,4 +252,8 @@ void undo() {
     if (!e) {
         cout<<"\nUndo not possible";
     }
+    board[lastRow][lastCol]=0;
+    cout<<"\nUndo has been successful";
+    e=false;
+    display();
 }
